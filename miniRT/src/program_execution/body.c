@@ -82,6 +82,10 @@ static int	start_event_loop(t_data *data)
 	return (S);
 }
 
+/* 
+**  For testing purposes, remove comments from print_data and 
+** write print_data(&data) after the second if statement
+*/
 int	program_execution(char *scene)
 {
 	t_data	data;
@@ -90,7 +94,6 @@ int	program_execution(char *scene)
 		return (printf("\n──┬──\n  └─── failed initialization.\n\n"), E);
 	if (parse_scene(&data, scene))
 		return (printf("\n──┬──\n  └─── failed to parse the scene.\n\n"), E);
-	/* print_data(&data); */
 	if (render_scene(&data))
 		return (printf("Error: failed to render the scene.\n\n"), E);
 	if (start_event_loop(&data))

@@ -1,6 +1,6 @@
 #include "minirt.h"
 
-static t_vector	rotate_x(t_vector vector, double angle)
+t_vector	rotate_x(t_vector vector, double angle)
 {
 	t_vector	result;
 
@@ -10,7 +10,7 @@ static t_vector	rotate_x(t_vector vector, double angle)
 	return (result);
 }
 
-static t_vector	rotate_y(t_vector vector, double angle)
+t_vector	rotate_y(t_vector vector, double angle)
 {
 	t_vector	result;
 
@@ -20,7 +20,7 @@ static t_vector	rotate_y(t_vector vector, double angle)
 	return (result);
 }
 
-static t_vector	rotate_z(t_vector vector, double angle)
+t_vector	rotate_z(t_vector vector, double angle)
 {
 	t_vector	result;
 
@@ -30,7 +30,7 @@ static t_vector	rotate_z(t_vector vector, double angle)
 	return (result);
 }
 
-static t_vector	rotate_vector(t_vector vector, int keycode)
+t_vector	rotate_vector(t_vector vector, int keycode)
 {
 	if (keycode == XK_Left)
 		vector = rotate_y(vector, ROTATION_STEP);
@@ -47,7 +47,7 @@ static t_vector	rotate_vector(t_vector vector, int keycode)
 	return (vector_norm(vector));
 }
 
-static t_vector	translation_for_key(int keycode)
+t_vector	translation_for_key(int keycode)
 {
 	t_vector	translation;
 
@@ -66,5 +66,5 @@ static t_vector	translation_for_key(int keycode)
 		translation.z = TRANSLATION_STEP;
 	else if (keycode == XK_f || keycode == XK_F)
 		translation.z = -TRANSLATION_STEP;
-	return (translation);                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                           
+	return (translation);
 }

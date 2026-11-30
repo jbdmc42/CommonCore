@@ -1,6 +1,4 @@
-#include "../../include/minirt.h"
-
-#define SHADOW_BIAS 1e-4
+#include "minirt.h"
 
 static int	clamp_color(double channel)
 {
@@ -12,14 +10,13 @@ static int	clamp_color(double channel)
 }
 
 static int	shade_channel(int object_channel, int ambient_channel,
-		int light_channel, double ambient_ratio, double light_ratio,
-		double diffuse)
+		int light_channel, t_lighting_ratio ratio)
 {
 	double	ambient;
 	double	direct;
 
-	ambient = ambient_ratio * ambient_channel / 255.0;
-	direct = light_ratio * light_channel / 255.0 * diffuse;
+	ambient = ratio.ambient * ambient_channel / 255.0;
+	direct = ratio.light * light_channel / 255.0 * ratio.diffuse;
 	return (clamp_color(object_channel * (ambient + direct)));
 }
 
@@ -41,41 +38,46 @@ static int	point_is_shadowed(const t_scene *scene, const t_hit *hit,
 	return (shadow_hit.distance < light_distance - SHADOW_BIAS);
 }
 
-t_rgb	shade_hit(const t_scene *scene, const t_hit *hit)
+static double	calculate_diffuse(const t_scene *scene, const t_hit *hit)
 {
-	t_rgb		color;
 	t_vector	to_light;
 	double		distance;
 	double		diffuse;
+
+	to_light = vector_sub(scene->light.position, hit->point);
+	distance = vector_len(to_light);
+	if (distance <= 0.0 || !isfinite(distance))
+		return (0.0);
+	to_light = vector_scale(to_light, 1.0 / distance);
+	diffuse = vector_dot(hit->normal, to_light);
+	if (hit->object_type == 0)
+		diffuse = fabs(diffuse);
+	else if (diffuse < 0.0)
+		diffuse = 0.0;
+	if (diffuse > 0.0
+		&& point_is_shadowed(scene, hit, to_light, distance))
+		diffuse = 0.0;
+	return (diffuse);
+}
+
+t_rgb	shade_hit(const t_scene *scene, const t_hit *hit)
+{
+	t_rgb				color;
+	t_lighting_ratio	ratio;
 
 	color.r = 0;
 	color.g = 0;
 	color.b = 0;
 	if (!scene || !hit)
 		return (color);
-	to_light = vector_sub(scene->light.position, hit->point);
-	distance = vector_len(to_light);
-	diffuse = 0.0;
-	if (distance > 0.0 && isfinite(distance))
-	{
-		to_light = vector_scale(to_light, 1.0 / distance);
-		diffuse = vector_dot(hit->normal, to_light);
-		if (hit->object_type == 0)
-			diffuse = fabs(diffuse);
-		else if (diffuse < 0.0)
-			diffuse = 0.0;
-		if (diffuse > 0.0
-			&& point_is_shadowed(scene, hit, to_light, distance))
-			diffuse = 0.0;
-	}
+	ratio.ambient = scene->ambient.ratio;
+	ratio.light = scene->light.ratio;
+	ratio.diffuse = calculate_diffuse(scene, hit);
 	color.r = shade_channel(hit->color.r, scene->ambient.color.r,
-			scene->light.color.r, scene->ambient.ratio,
-			scene->light.ratio, diffuse);
+			scene->light.color.r, ratio);
 	color.g = shade_channel(hit->color.g, scene->ambient.color.g,
-			scene->light.color.g, scene->ambient.ratio,
-			scene->light.ratio, diffuse);
+			scene->light.color.g, ratio);
 	color.b = shade_channel(hit->color.b, scene->ambient.color.b,
-			scene->light.color.b, scene->ambient.ratio,
-			scene->light.ratio, diffuse);
+			scene->light.color.b, ratio);
 	return (color);
 }

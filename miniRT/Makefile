@@ -23,12 +23,17 @@ SRCS        = src/main.c \
 			src/parser/scene_parser.c \
 			src/program_execution/body.c \
 			src/program_execution/camera_rays.c \
+			src/program_execution/image_renderer.c \
 			src/program_execution/initialization.c \
+			src/program_execution/intersect_cylinder.c \
+			src/program_execution/intersect_scene.c \
 			src/program_execution/intersect.c \
+			src/program_execution/movement.c \
 			src/program_execution/lighting.c \
+			src/program_execution/resize.c \
 			src/program_execution/rotation.c \
 			src/program_execution/scene_renderer.c \
-			src/program_execution/scene_rendering_helpers.c \
+			src/program_execution/selection.c \
 			src/program_execution/transform.c \
 			src/tools/ft_def_atod.c \
 			src/tools/ft_def_atoi.c \

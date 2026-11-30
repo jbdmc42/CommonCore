@@ -1,6 +1,6 @@
 #include "minirt.h"
 
-static int	is_translation_key(int keycode)
+int	is_translation_key(int keycode)
 {
 	return (keycode == XK_a || keycode == XK_A || keycode == XK_d
 		|| keycode == XK_D || keycode == XK_r || keycode == XK_R
@@ -8,7 +8,7 @@ static int	is_translation_key(int keycode)
 		|| keycode == XK_W || keycode == XK_s || keycode == XK_S);
 }
 
-static int	is_rotation_key(int keycode)
+int	is_rotation_key(int keycode)
 {
 	return (keycode == XK_Left || keycode == XK_Right || keycode == XK_Up
 		|| keycode == XK_Down || keycode == XK_q || keycode == XK_Q
@@ -31,8 +31,10 @@ static int	resize_diameter(t_objects *object, int keycode)
 		*diameter -= SIZE_STEP;
 	if (*diameter < MIN_OBJECT_SIZE)
 		*diameter = MIN_OBJECT_SIZE;
-	printf("%s diameter: %.2f\n",
-		object->type == 1 ? "Sphere" : "Cylinder", *diameter);
+	if (object->type == 1)
+		printf("Sphere diameter: %.2f\n", *diameter);
+	else
+		printf("Cylinder diameter: %.2f\n", *diameter);
 	return (1);
 }
 
@@ -53,7 +55,7 @@ static int	resize_height(t_objects *object, int keycode)
 	return (1);
 }
 
-static int	resize_object(t_objects *object, int keycode)
+int	resize_object(t_objects *object, int keycode)
 {
 	if (!object || !object->obj)
 		return (0);
