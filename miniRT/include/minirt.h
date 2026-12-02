@@ -1,3 +1,15 @@
+/* ************************************************************************** */
+/*                                                                            */
+/*                                                        :::      ::::::::   */
+/*   minirt.h                                           :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: joaobarb <joaobarb@student.42.fr>          +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2026/12/02 16:30:14 by joaobarb          #+#    #+#             */
+/*   Updated: 2026/12/02 16:30:15 by joaobarb         ###   ########.fr       */
+/*                                                                            */
+/* ************************************************************************** */
+
 #ifndef MINIRT_H
 # define MINIRT_H
 
@@ -315,6 +327,7 @@ int			render_image(t_data *data);
 
 /* initialization.c */
 
+int			initialize_data(t_data *data);
 int			initialize_program(t_data *data);
 
 /* intersect.c */

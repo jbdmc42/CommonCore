@@ -6,7 +6,7 @@
 /*   By: joaobarb <joaobarb@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/02 14:18:25 by joaobarb          #+#    #+#             */
-/*   Updated: 2026/12/02 14:18:27 by joaobarb         ###   ########.fr       */
+/*   Updated: 2026/12/02 16:28:14 by joaobarb         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -49,9 +49,9 @@ t_vector	rotate_vector(t_vector vector, int keycode)
 	else if (keycode == XK_Right)
 		vector = rotate_y(vector, -ROTATION_STEP);
 	else if (keycode == XK_Up)
-		vector = rotate_x(vector, ROTATION_STEP);
-	else if (keycode == XK_Down)
 		vector = rotate_x(vector, -ROTATION_STEP);
+	else if (keycode == XK_Down)
+		vector = rotate_x(vector, ROTATION_STEP);
 	else if (keycode == XK_q || keycode == XK_Q)
 		vector = rotate_z(vector, -ROTATION_STEP);
 	else if (keycode == XK_e || keycode == XK_E)

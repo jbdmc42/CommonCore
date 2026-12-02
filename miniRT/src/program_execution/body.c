@@ -96,6 +96,13 @@ static int	start_event_loop(t_data *data)
 	return (S);
 }
 
+static int	cleanup_error(t_data *data, const char *message)
+{
+	free_objects(data);
+	printf("%s", message);
+	return (E);
+}
+
 /* 
 **  For testing purposes, remove comments from print_data and 
 ** write print_data(&data) after the second if statement
@@ -104,14 +111,20 @@ int	program_execution(char *scene)
 {
 	t_data	data;
 
-	if (initialize_program(&data))
+	if (initialize_data(&data))
 		return (printf("\n──┬──\n  └─── failed initialization.\n\n"), E);
 	if (parse_scene(&data, scene))
-		return (printf("\n──┬──\n  └─── failed to parse the scene.\n\n"), E);
+		return (cleanup_error(&data,
+				"\n──┬──\n  └─── failed to parse the scene.\n\n"));
+	if (initialize_program(&data))
+		return (cleanup_error(&data,
+				"\n──┬──\n  └─── failed initialization.\n\n"));
 	if (render_scene(&data))
-		return (printf("Error: failed to render the scene.\n\n"), E);
+		return (cleanup_error(&data,
+				"Error: failed to render the scene.\n\n"));
 	if (start_event_loop(&data))
-		return (printf("Error: failed to start event loop.\n\n"), E);
+		return (cleanup_error(&data,
+				"Error: failed to start event loop.\n\n"));
 	free_objects(&data);
 	return (S);
 }
