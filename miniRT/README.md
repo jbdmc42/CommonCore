@@ -22,20 +22,20 @@ main()                                      miniRT/src/main.c
      │   ├─ extract_ambient/camera/light()  miniRT/src/parser/extract_scene.c
      │   └─ extract_plane/sphere/cylinder() miniRT/src/parser/extract_objs.c
      ├─ render_scene()                     miniRT/src/program_execution/scene_renderer.c
-         ├─ render_image()                 miniRT/src/program_execution/image_renderer.c
-         │   └─ for every pixel:
-         │       ├─ camera_ray_for_pixel() miniRT/src/program_execution/camera_rays.c
-         │       ├─ intersect_scene()      miniRT/src/program_execution/intersect_scene.c
-         │       │   ├─ sphere/plane tests miniRT/src/program_execution/intersect.c
-         │       │   └─ cylinder test      miniRT/src/program_execution/intersect_cylinder.c
-         │       └─ shade_hit()            miniRT/src/program_execution/lighting.c
-         └─ MiniLibX event loop
-             └─ key_hook() → apply_transform_key()
-                 ├─ select_object()        miniRT/src/program_execution/selection.c
-                 ├─ translate/rotate       miniRT/src/program_execution/movement.c
-                 │                           miniRT/src/program_execution/rotation.c
-                 ├─ resize_object()        miniRT/src/program_execution/resize.c
-                 └─ render_image() again after a change
+     │   ├─ render_image()                 miniRT/src/program_execution/image_renderer.c
+     │   │   └─ for every pixel:
+     │   │       ├─ camera_ray_for_pixel() miniRT/src/program_execution/camera_rays.c
+     │   │       ├─ intersect_scene()      miniRT/src/program_execution/intersect_scene.c
+     │   │       │   ├─ sphere/plane tests miniRT/src/program_execution/intersect.c
+     │   │       │   └─ cylinder test      miniRT/src/program_execution/intersect_cylinder.c
+     │   │       └─ shade_hit()            miniRT/src/program_execution/lighting.c
+     │   └─ MiniLibX event loop
+     │       └─ key_hook() → apply_transform_key()
+     │           ├─ select_object()        miniRT/src/program_execution/selection.c
+     │           ├─ translate/rotate       miniRT/src/program_execution/movement.c
+     │           │                           miniRT/src/program_execution/rotation.c
+     │           ├─ resize_object()        miniRT/src/program_execution/resize.c
+     │           └─ render_image() again after a change
      └─ free_objects()                     miniRT/src/cleanup/free.c
 ```
 
