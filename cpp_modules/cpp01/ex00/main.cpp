@@ -23,20 +23,48 @@ int	main(void) {
 				if (option == "HEAP" || option == "STACK") {
 					if (option == "HEAP") {
 						std::cout << CYAN << "\n========== Creating "
-								  << RED << "HEAP"
-								  << CYAN << " zombie ==========\n" << RESET << std::endl;
+							<< RED << "HEAP"
+							<< CYAN << " zombie ==========\n" << RESET << std::endl;
+
 						zombie = newZombie(zombieName);
-						std::cout << PURPLE << "This zombie can't talk..." << RESET << std::endl;
+
+						std::cout << CYAN << "\nTo test the heap zombie's "
+							<< RED << "persistence"
+							<< CYAN << ", type"
+							<< RED << " any character "
+							<< CYAN << "to make it talk, or type"
+							<< RED << " KILL "
+							<< CYAN << "to manually destroy it."
+							<< RESET << std::endl;
+
+						while (option != "KILL") {
+							std::cout << CYAN << "\n> " << RESET;
+
+							if (!std::getline(std::cin, option))
+								break;
+							if (option != "KILL")
+								zombie->announce();
+						}
+
 						std::cout << CYAN << "\n========== Deleting "
-								  << RED << "HEAP"
-								  << CYAN << " zombie ==========\n" << RESET << std::endl;
+							<< RED << "HEAP"
+							<< CYAN << " zombie ==========\n" << RESET << std::endl;
+
 						delete zombie;
+						zombie = NULL;
 					}
 					else if (option == "STACK") {
 						std::cout << CYAN << "\n========== Creating "
-								  << RED << "STACK"
-								  << CYAN << " zombie ==========\n" << RESET << std::endl;
+							<< RED << "STACK"
+							<< CYAN << " zombie ==========\n" << RESET << std::endl;
+
 						randomChump(zombieName);
+
+						std::cout << PURPLE << "\nThe stack zombie no longer exists "
+							<< "because it was automatically destroyed when "
+							<< RED << "randomChump()"
+							<< PURPLE << " returned."
+							<< RESET << std::endl;
 					}
 					return (0);
 				}
@@ -52,5 +80,5 @@ int	main(void) {
 				  << RED << "please insert a name for your zombie"
 				  << WHITE << ".\n" << RESET << std::endl;
 	}
-	
+
 }
