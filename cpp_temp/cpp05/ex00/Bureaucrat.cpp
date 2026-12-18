@@ -1,0 +1,83 @@
+#include "Bureaucrat.hpp"
+
+Bureaucrat::Bureaucrat( const std::string name, int grade )
+	: _name(name)
+{
+	if (grade > 150)
+		throw Bureaucrat::GradeTooLowException();
+	else if (grade < 1)
+		throw Bureaucrat::GradeTooHighException();
+
+	this->_grade = grade;
+
+	std::cout << CYAN << " >>> Constructor called <<< " << RESET << std::endl;
+}
+
+Bureaucrat::Bureaucrat( const Bureaucrat &other )
+	: _name(other._name), _grade(other._grade)
+{
+	std::cout << CYAN << " >>> Copy constructor called <<< " << RESET << std::endl;
+}
+
+Bureaucrat &Bureaucrat::operator=( const Bureaucrat &other )
+{
+	if (this != &other) {
+		_grade = other._grade;
+	}
+	return (*this);
+}
+
+Bureaucrat::~Bureaucrat( void )
+{
+	std::cout << RED << "\n >>> Destructor called <<< " << RESET << std::endl;
+}
+
+
+// Getters
+const std::string	Bureaucrat::getName( void )
+{
+	return (this->_name);
+}
+
+int		Bureaucrat::getGrade( void )
+{
+	return (this->_grade);
+}
+
+
+// Member Functions
+void	Bureaucrat::incrementGrade( void )
+{
+	if (this->_grade == 1)
+	{
+		std::cout << RED << "\n\n !!! Error: could not upgrade bureaucrat " << PURPLE << this->_name << RED << " !!! \n\n" << RESET << std::endl;
+		throw Bureaucrat::GradeTooHighException();
+	}
+	this->_grade -= 1;
+	std::cout << "\n" << PURPLE << this->_name << RESET << " was upgraded from grade " << RED << (this->_grade + 1) << RESET << " to " << RED << this->_grade << RESET << std::endl;
+}
+
+void	Bureaucrat::decrementGrade( void )
+{
+	if (this->_grade == 150)
+	{
+		std::cout << RED << "\n\n !!! Error: could not downgrade bureaucrat " << PURPLE << this->_name << RED << " !!! \n\n" << RESET << std::endl;
+		throw Bureaucrat::GradeTooLowException();
+	}
+	this->_grade += 1;
+	std::cout << "\n" << PURPLE << this->_name << RESET << " was downgraded from grade " << RED << (this->_grade - 1) << RESET << " to " << RED << this->_grade << RESET << std::endl;
+}
+
+
+// Exceptions
+const char *Bureaucrat::GradeTooHighException::what() const throw()
+{
+	return ("\n\nBureaucrat grade is \033[1;31mtoo high\033[0m.\n\n");
+}
+
+const char *Bureaucrat::GradeTooLowException::what() const throw()
+{
+	return ("\n\nBureaucrat grade is \033[1;31mtoo low\033[0m.\n\n");
+}
+
+

@@ -13,7 +13,7 @@ class Fixed {
 		Fixed( void );							// default constructor
 		Fixed( const Fixed &src );				// copy constructor
 		Fixed &operator=( const Fixed &rhs );	// copy assignment operator
-		~Fixed( void );							// defautl destructor
+		~Fixed( void );							// default destructor
 
 		// 2. Member functions
 		int		getRawBits( void ) const;
