@@ -76,7 +76,7 @@
 			"std::ostream &operator<<(std::ostream &out, const $1 &${TM_FILENAME_BASE/(.*)/${1:/downcase}/})",
 			"{",
 			"\t// Call getters to 'out' with '<<'",
-			"\treturn (out)",
+			"\treturn (out);",
 			"}",
 			"$0"
 		],
