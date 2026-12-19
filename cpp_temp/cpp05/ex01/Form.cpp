@@ -3,6 +3,9 @@
 Form::Form( const std::string name, bool isSigned, const int gradeToSign, const int gradeToExecute )
 	: _name(name), _isSigned(isSigned), _gradeToSign(gradeToSign), _gradeToExecute(gradeToExecute) 
 {
+	this->checkGrade(gradeToSign);
+	this->checkGrade(gradeToExecute);
+
 	std::cout << CYAN << " >>> Form constructor called <<< " << RESET << std::endl;
 }
 
@@ -39,7 +42,7 @@ bool		Form::getState( void ) const
 
 const int	Form::getGradeToSign( void ) const
 {
-	return (this->_gradeToSign;
+	return (this->_gradeToSign);
 }
 
 const int	Form::getGradeToExecute( void ) const
@@ -48,7 +51,35 @@ const int	Form::getGradeToExecute( void ) const
 }
 
 
-// Member Functions / Methods
+// Member functions / methods
+void	Form::beSigned(Bureaucrat &bureaucrat)
+{
+	this->checkGrade(bureaucrat.getGrade());
+
+	if (bureaucrat.getGrade() <= this->_gradeToSign && !(this->_isSigned))
+	{
+		this->_isSigned = true;
+		std::cout << WHITE << "\n\nBureaucrat " 
+				  << RED << bureaucrat.getName()
+				  << WHITE << " just signed "
+				  << RED << this->_name
+				  << WHITE << ".\n\n"
+				  << RESET << std::endl;
+		return ;
+	}
+	else if (bureaucrat.getGrade() <= this->_gradeToSign && this->_isSigned)
+		throw Form::FormAlreadySigned();
+	else if (bureaucrat.getGrade() > this->_gradeToSign)
+		throw Form::GradeTooLowException();
+}
+
+void	Form::checkGrade(int grade)
+{
+	if (grade < MAX)
+		throw Form::GradeTooHighException();
+	else if (grade > MIN)
+		throw Form::GradeTooLowException();
+}
 
 
 // Exceptions
@@ -60,6 +91,11 @@ const char *Form::GradeTooHighException::what() const throw()
 const char *Form::GradeTooLowException::what() const throw()
 {
 	return ("\n\nForm grade is \033[1;31mtoo low\033[0m.\n\n");
+}
+
+const char *Form::FormAlreadySigned::what() const throw()
+{
+	return ("\n\nForm is already signed.\n\n");
 }
 
 

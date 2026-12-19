@@ -68,6 +68,11 @@ void	Bureaucrat::decrementGrade( void )
 	std::cout << "\n" << PURPLE << this->_name << RESET << " was downgraded from grade " << RED << (this->_grade - 1) << RESET << " to " << RED << this->_grade << RESET << std::endl;
 }
 
+void	Bureaucrat::signForm(Form &form)
+{
+	form.beSigned(*this);
+}
+
 
 // Exceptions
 const char *Bureaucrat::GradeTooHighException::what() const throw()

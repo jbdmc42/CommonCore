@@ -27,11 +27,14 @@ class Bureaucrat
 		Bureaucrat &operator=(const Bureaucrat &other);
 		~Bureaucrat(void);
 
+		// Getters
 		const std::string	getName(void) const;
 		int					getGrade(void) const;
 
-		void				incrementGrade(void);
-		void				decrementGrade(void);
+		// Member functions / methods
+		void	incrementGrade(void);
+		void	decrementGrade(void);
+		void	signForm(Form &form);
 
 		// Exceptions
 		class	GradeTooHighException : public std::exception

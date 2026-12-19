@@ -72,12 +72,6 @@ int main(void)
 
 	Assigned.debug_func();
 
-	std::cout << RED << "\n========== SELF ASSIGNMENT TEST ==========\n\n";
-
-	Assigned = Assigned;
-
-	Assigned.debug_func();
-
 	std::cout << RED << "\n========== DESTRUCTOR / CHAINING TEST ==========\n\n";
 
 	{

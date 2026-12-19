@@ -9,11 +9,16 @@
 #define WHITE "\033[1;0m"
 #define RESET "\033[0m"
 
+#define MAX 1
+#define MIN 150
+
 // Standard C++ Libraries
 #include <iostream>
 #include <string>
 #include <cstring>
 #include <cstdlib>
+
+#include "Bureaucrat.hpp"
 
 // Classes
 class Form
@@ -32,9 +37,20 @@ class Form
 
 		// Getters
 		const std::string	getName(void) const;
-		bool				getState(void) const;
-		const int			getGradeToSign(void) const;
-		const int			getGradeToExecute(void) const;
+		bool	getState(void) const;
+		int		getGradeToSign(void) const;
+		int		getGradeToExecute(void) const;
+
+		// Member functions / methods
+		void	beSigned(Bureaucrat &bureaucrat);
+		/* Note:
+		** passing a reference to a Bureaucrat type object instead of a pointer
+		** or an actual object prevents us from having to verify NULL pointers
+		** and from unnecessarily copying an entire object.
+		*/
+
+		/* Not a mandatory function, used to throw exceptions and reduce repetitive code */
+		void	checkGrade(int grade);
 
 		// Exceptions
 		class	GradeTooHighException : public std::exception
@@ -44,6 +60,12 @@ class Form
 		};
 
 		class	GradeTooLowException : public std::exception
+		{
+			public:
+				virtual const char *what() const throw();
+		};
+
+		class	FormAlreadySigned : public std::exception
 		{
 			public:
 				virtual const char *what() const throw();
