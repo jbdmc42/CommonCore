@@ -34,18 +34,18 @@ Bureaucrat::~Bureaucrat( void )
 
 
 // Getters
-const std::string	Bureaucrat::getName( void )
+const std::string	Bureaucrat::getName( void ) const
 {
 	return (this->_name);
 }
 
-int		Bureaucrat::getGrade( void )
+int		Bureaucrat::getGrade( void ) const
 {
 	return (this->_grade);
 }
 
 
-// Member Functions
+// Member Functions / Methods
 void	Bureaucrat::incrementGrade( void )
 {
 	if (this->_grade == 1)
@@ -81,3 +81,12 @@ const char *Bureaucrat::GradeTooLowException::what() const throw()
 }
 
 
+// Insertion Operator Overload
+std::ostream &operator<<(std::ostream &out, const Bureaucrat &bureaucrat)
+{
+	out << BROWNISH << "\n===== Bureaucrat =====\n"
+		<< RED << bureaucrat.getName() 
+		<< WHITE << "'s grade is " 
+		<< RED << bureaucrat.getGrade() << WHITE << "." << RESET;
+	return (out);
+}

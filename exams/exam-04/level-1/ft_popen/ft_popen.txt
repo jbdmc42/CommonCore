@@ -1,0 +1,14 @@
+|################|
+|#   FT_POPEN   #|
+|################|
+
+==> Most Important Points of the exercise
+
+1. Security Checks
+  \_: Check for valid file, valid argv and type = r || w
+
+2. Pipe Implementation
+
+3. Fork Processing
+4. Child Process Management
+5. Parent Process Management

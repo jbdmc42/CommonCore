@@ -27,8 +27,8 @@ class Bureaucrat
 		Bureaucrat &operator=(const Bureaucrat &other);
 		~Bureaucrat(void);
 
-		const std::string	getName(void);
-		int					getGrade(void);
+		const std::string	getName(void) const;
+		int					getGrade(void) const;
 
 		void				incrementGrade(void);
 		void				decrementGrade(void);
@@ -46,5 +46,7 @@ class Bureaucrat
 				virtual const char *what() const throw();
 		};
 };
+
+std::ostream &operator<<(std::ostream &out, const Bureaucrat &bureaucrat);
 
 #endif

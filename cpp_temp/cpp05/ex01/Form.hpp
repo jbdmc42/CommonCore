@@ -25,10 +25,16 @@ class Form
 		const int			_gradeToExecute;
 
 	public:
-		Form(void);								// Constructor
-		Form(const Form &other);				// Copy constructor
-		Form &operator=(const Form &other);		// Copy assignment constructor
-		~Form(void);							// Destructor
+		Form(const std::string name, bool isSigned, const int gradeToSign, const int gradeToExecute);
+		Form(const Form &other);
+		Form &operator=(const Form &other);
+		~Form(void);
+
+		// Getters
+		const std::string	getName(void) const;
+		bool				getState(void) const;
+		const int			getGradeToSign(void) const;
+		const int			getGradeToExecute(void) const;
 
 		// Exceptions
 		class	GradeTooHighException : public std::exception
@@ -44,5 +50,6 @@ class Form
 		};
 };
 
+std::ostream &operator<<(std::ostream &out, const Form &form);
 
 #endif

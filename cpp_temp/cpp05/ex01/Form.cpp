@@ -1,26 +1,75 @@
 #include "Form.hpp"
 
-Form::Form( void )
+Form::Form( const std::string name, bool isSigned, const int gradeToSign, const int gradeToExecute )
+	: _name(name), _isSigned(isSigned), _gradeToSign(gradeToSign), _gradeToExecute(gradeToExecute) 
 {
-	std::cout << CYAN << " >>> Default constructor called <<< " << RESET << std::endl;
+	std::cout << CYAN << " >>> Form constructor called <<< " << RESET << std::endl;
 }
 
 Form::Form( const Form &other )
+	: _name(other._name), _isSigned(other._isSigned), _gradeToSign(other._gradeToSign), _gradeToExecute(other._gradeToExecute)
 {
-	*this = other;
-	std::cout << CYAN << " >>> Copy constructor called <<< " << RESET << std::endl;
+	std::cout << CYAN << " >>> Form copy constructor called <<< " << RESET << std::endl;
 }
 
 Form &Form::operator=( const Form &other )
 {
 	if (this != &other) {
-		// Copy your attributes here
+		_isSigned = other._isSigned;
 	}
-	return *this;
+	return (*this);
 }
 
 Form::~Form( void )
 {
-	std::cout << RED << "\n >>> Destructor called <<< " << RESET << std::endl;
+	std::cout << RED << "\n >>> Form destructor called <<< " << RESET << std::endl;
 }
 
+
+// Getters
+const std::string	Form::getName( void ) const
+{
+	return (this->_name);
+}
+
+bool		Form::getState( void ) const
+{
+	return (this->_isSigned);
+}
+
+const int	Form::getGradeToSign( void ) const
+{
+	return (this->_gradeToSign;
+}
+
+const int	Form::getGradeToExecute( void ) const
+{
+	return (this->_gradeToExecute);
+}
+
+
+// Member Functions / Methods
+
+
+// Exceptions
+const char *Form::GradeTooHighException::what() const throw()
+{
+	return ("\n\nForm grade is \033[1;31mtoo low\033[0m.\n\n");
+}
+
+const char *Form::GradeTooLowException::what() const throw()
+{
+	return ("\n\nForm grade is \033[1;31mtoo low\033[0m.\n\n");
+}
+
+
+// Insertion Operator Overload
+std::ostream &operator<<(std::ostream &out, const Form &form)
+{
+	out << BROWNISH << "===== Form =====\n"
+		<< WHITE << "\nName: " << RED << form.getName()
+		<< WHITE << "\nSigned: " << RED << (form.getState() ? "Yes" : "No")
+		<< WHITE << "\nGrade to sign: " << RED << form.getGradeToSign()
+		<< WHITE << "\nGrade to execute: " << RED << form.getGradeToExecute() << RESET;
+	return (out);
+}
