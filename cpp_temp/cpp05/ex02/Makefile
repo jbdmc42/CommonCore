@@ -6,6 +6,8 @@ CXXFLAGS    = -Wall -Wextra -Werror -std=c++98
 
 SRCS        = Bureaucrat.cpp \
 			  Form.cpp \
+			  RobotomyRequestForm.cpp \
+			  ShrubberyCreationForm.cpp \
 			  main.cpp
 
 OBJS        = $(SRCS:.cpp=.o)
