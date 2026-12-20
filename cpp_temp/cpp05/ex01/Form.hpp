@@ -87,7 +87,7 @@ class Form
 				virtual const char *what() const throw();
 		};
 
-		class	FormAlreadySigned : public std::exception
+		class	FormAlreadySignedException : public std::exception
 		{
 			public:
 				virtual const char *what() const throw();

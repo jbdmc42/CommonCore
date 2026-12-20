@@ -66,9 +66,20 @@ void	AForm::beSigned(Bureaucrat &bureaucrat)
 		return ;
 	}
 	else if (bureaucrat.getGrade() <= this->_gradeToSign && this->_isSigned)
-		throw AForm::AFormAlreadySigned();
+		throw AForm::FormAlreadySignedException();
 	else if (bureaucrat.getGrade() > this->_gradeToSign)
 		throw GradeTooLowException("\n\n\033[1;33mException: \033[0mBureaucrat grade is \033[1;31mtoo low\033[0m. Cannot sign form.\n");
+}
+
+void	AForm::executeAction( void ) const
+{
+
+}
+
+void	AForm::execute(const Bureaucrat &executor) const
+{
+	if (!this->_isSigned)
+		throw FormNotSignedException();
 }
 
 void	AForm::checkGrade(int grade)
@@ -100,9 +111,14 @@ const char *AForm::GradeTooLowException::what() const throw()
 	return (_message.c_str());
 }
 
-const char *AForm::AFormAlreadySigned::what() const throw()
+const char *AForm::FormAlreadySignedException::what() const throw()
 {
 	return ("\n\n\033[1;33mException: \033[0mForm is already signed.\n");
+}
+
+const char *AForm::FormNotSignedException::what() const throw()
+{
+	return ("\n\n\033[1;33mException: \033[0mForm is not signed. Cannot execute form.\n");
 }
 
 
