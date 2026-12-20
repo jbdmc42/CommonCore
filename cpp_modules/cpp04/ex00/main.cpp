@@ -75,10 +75,11 @@ int main(void)
 		<< "\n========== ASSIGNMENT OPERATOR TEST ==========\n\n"
 		<< RESET;
 
-	Animal AnimalAssigned;
+	Animal AnimalAssigned("Different");
 	Dog DogAssigned;
 	Cat CatAssigned;
 
+	std::cout << "Animal before assignment: " << AnimalAssigned.getType() << std::endl;
 	AnimalAssigned = AnimalObj;
 	DogAssigned = DogObj;
 	CatAssigned = CatObj;
@@ -96,9 +97,12 @@ int main(void)
 		<< "\n========== SELF ASSIGNMENT TEST ==========\n\n"
 		<< RESET;
 
-	AnimalAssigned = AnimalAssigned;
-	DogAssigned = DogAssigned;
-	CatAssigned = CatAssigned;
+	Animal &sameAnimalAssigned = AnimalAssigned;
+	AnimalAssigned = sameAnimalAssigned;
+	Dog &sameDogAssigned = DogAssigned;
+	DogAssigned = sameDogAssigned;
+	Cat &sameCatAssigned = CatAssigned;
+	CatAssigned = sameCatAssigned;
 
 	std::cout << "Self-assignment completed.\n";
 
@@ -140,8 +144,8 @@ int main(void)
 		<< "\n========== HEAP POLYMORPHISM TEST ==========\n\n"
 		<< RESET;
 
-	Animal *DogPtr = new Dog();
-	Animal *CatPtr = new Cat();
+	const Animal *DogPtr = new Dog();
+	const Animal *CatPtr = new Cat();
 
 	std::cout << "Dog through Animal pointer:\n";
 	std::cout << "Type: " << DogPtr->getType() << std::endl;
@@ -215,9 +219,10 @@ int main(void)
 		<< "\n========== WRONG ASSIGNMENT OPERATOR TEST ==========\n\n"
 		<< RESET;
 
-	WrongAnimal WrongAnimalAssigned;
+	WrongAnimal WrongAnimalAssigned("Different");
 	WrongCat WrongCatAssigned;
 
+	std::cout << "WrongAnimal before assignment: " << WrongAnimalAssigned.getType() << std::endl;
 	WrongAnimalAssigned = WrongAnimalObj;
 	WrongCatAssigned = WrongCatObj;
 
@@ -236,8 +241,10 @@ int main(void)
 		<< "\n========== WRONG SELF ASSIGNMENT TEST ==========\n\n"
 		<< RESET;
 
-	WrongAnimalAssigned = WrongAnimalAssigned;
-	WrongCatAssigned = WrongCatAssigned;
+	WrongAnimal &sameWrongAnimalAssigned = WrongAnimalAssigned;
+	WrongAnimalAssigned = sameWrongAnimalAssigned;
+	WrongCat &sameWrongCatAssigned = WrongCatAssigned;
+	WrongCatAssigned = sameWrongCatAssigned;
 
 	std::cout << "Self-assignment completed.\n";
 
@@ -311,6 +318,21 @@ int main(void)
 
 		std::cout << "\nLeaving scope...\n";
 	}
+
+	std::cout << RED << "\n========== POLYMORPHISM THROUGH REFERENCES ==========\n\n" << RESET;
+
+	const Animal &dogRef = DogObj;
+	const Animal &catRef = CatObj;
+	const WrongAnimal &wrongRef = WrongCatObj;
+
+	dogRef.makeSound();   // Dog sound
+	catRef.makeSound();   // Cat sound
+	wrongRef.makeSound(); // WrongAnimal sound (not virtual)
+
+	// Optional: only enable after making WrongAnimal's destructor virtual.
+	// const WrongAnimal *wrongHeap = new WrongCat();
+	// wrongHeap->makeSound();
+	// delete wrongHeap;
 
 	std::cout << RED
 		<< "\n==================================================\n"

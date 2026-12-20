@@ -23,7 +23,7 @@ Fixed::~Fixed( void ) {
 
 Fixed::Fixed( const int intVal) {
 	std::cout << "Int constructor called" << std::endl;
-	this->_rawBits = intVal << _fractionalBits;
+	this->_rawBits = intVal * (1 << _fractionalBits);
 }
 
 Fixed::Fixed( const float floatVal) {
@@ -44,7 +44,7 @@ float Fixed::toFloat( void ) const {
 }
 
 int Fixed::toInt( void ) const {
-	return (this->_rawBits >> _fractionalBits);
+	return (this->_rawBits / (1 << _fractionalBits));
 }
 
 std::ostream &operator<<( std::ostream &out, const Fixed &fixed ) {
@@ -78,20 +78,38 @@ bool Fixed::operator!=( const Fixed &rhs) const {
 	return (this->_rawBits != rhs.getRawBits());
 }
 
-Fixed Fixed::operator+( const Fixed &rhs ) const {
-	return (Fixed(this->toFloat() + rhs.toFloat()));
+Fixed Fixed::operator+(const Fixed &rhs) const
+{
+    Fixed result;
+
+    result.setRawBits(this->_rawBits + rhs.getRawBits());
+    return (result);
 }
 
-Fixed Fixed::operator-( const Fixed &rhs ) const {
-	return (Fixed(this->toFloat() - rhs.toFloat()));
+Fixed Fixed::operator-(const Fixed &rhs) const
+{
+    Fixed result;
+
+    result.setRawBits(this->_rawBits - rhs.getRawBits());
+    return (result);
 }
 
-Fixed Fixed::operator*( const Fixed &rhs ) const {
-	return (Fixed(this->toFloat() * rhs.toFloat()));
+Fixed Fixed::operator*(const Fixed &rhs) const
+{
+    Fixed result;
+
+    result.setRawBits(round((static_cast<double>(this->_rawBits)
+        * rhs.getRawBits()) / (1 << _fractionalBits)));
+    return (result);
 }
 
-Fixed Fixed::operator/( const Fixed &rhs ) const {
-	return (Fixed(this->toFloat() / rhs.toFloat()));
+Fixed Fixed::operator/(const Fixed &rhs) const
+{
+    Fixed result;
+
+    result.setRawBits(round((static_cast<double>(this->_rawBits)
+        * (1 << _fractionalBits)) / rhs.getRawBits()));
+    return (result);
 }
 
 Fixed &Fixed::operator++( void ) {

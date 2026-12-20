@@ -10,7 +10,7 @@ int	main(void)
 
 		std::cout << "\n\tBureaucrat " << PURPLE << first.getName() << RESET << " created!\n" << std::endl;
 
-		std::cout << PURPLE << first.getName() << RESET << " is a bureaucrat of grade " << RED << first.getGrade() << RESET << std::endl;
+		std::cout << first << std::endl;
 
 		first.incrementGrade();
 		first.decrementGrade();
@@ -29,7 +29,7 @@ int	main(void)
 
 		std::cout << "\n\tBureaucrat " << PURPLE << second.getName() << RESET << " created!\n" << std::endl;
 
-		std::cout << PURPLE << second.getName() << RESET << " is a bureaucrat of grade " << RED << second.getGrade() << RESET << std::endl;
+		std::cout << second << std::endl;
 	}
 	catch (std::exception &e)
 	{
@@ -45,7 +45,7 @@ int	main(void)
 
 		std::cout << "\n\tBureaucrat " << PURPLE << third.getName() << RESET << " created!\n" << std::endl;
 
-		std::cout << PURPLE << third.getName() << RESET << " is a bureaucrat of grade " << RED << third.getGrade() << RESET << std::endl;
+		std::cout << third << std::endl;
 	}
 	catch (std::exception &e)
 	{
@@ -61,7 +61,7 @@ int	main(void)
 
 		std::cout << "\n\tBureaucrat " << PURPLE << fourth.getName() << RESET << " created!\n" << std::endl;
 
-		std::cout << PURPLE << fourth.getName() << RESET << " is a bureaucrat of grade " << RED << fourth.getGrade() << RESET << std::endl;
+		std::cout << fourth << std::endl;
 
 		fourth.incrementGrade();
 	}
@@ -71,7 +71,7 @@ int	main(void)
 	}
 
 
-	// 5. Decremenmting to a grade too low
+	// 5. Decrementing to a grade too low
 	std::cout << BROWNISH << "\n=============== TEST 5 ===============>\n" << RESET << std::endl;
 	try
 	{
@@ -79,7 +79,7 @@ int	main(void)
 
 		std::cout << "\n\tBureaucrat " << PURPLE << fifth.getName() << RESET << " created!\n" << std::endl;
 
-		std::cout << PURPLE << fifth.getName() << RESET << " is a bureaucrat of grade " << RED << fifth.getGrade() << RESET << std::endl;
+		std::cout << fifth << std::endl;
 
 		fifth.decrementGrade();
 	}
@@ -88,5 +88,18 @@ int	main(void)
 		std::cout << e.what() << std::endl;
 	}
 
+	// 6. Testing the insertion operator overload
+	std::cout << BROWNISH << "\n=============== TEST 6 ===============>\n" << RESET << std::endl;
+	try
+	{
+		Bureaucrat	sixth("Gabriella", 65);
+		
+		std::cout << sixth << std::endl;
+	}
+	catch (std::exception &e)
+	{
+		std::cout << e.what() << std::endl;
+	}
+	
 	return (0);
 }

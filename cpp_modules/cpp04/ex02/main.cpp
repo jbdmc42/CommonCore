@@ -1,10 +1,23 @@
 #include "Animal.hpp"
 #include "Dog.hpp"
 #include "Cat.hpp"
-#include <iostream>
+#include "Brain.hpp"
+#include "WrongCat.hpp"
+#include <sstream>
 
+// Compile with -DTEST_ABSTRACT_STACK or -DTEST_ABSTRACT_HEAP to
+// demonstrate that Animal cannot be instantiated.
+// The normal build must compile; either opt-in build must fail.
 int main(void)
 {
+#ifdef TEST_ABSTRACT_STACK
+	Animal invalidStack;
+#endif
+#ifdef TEST_ABSTRACT_HEAP
+	Animal *invalidHeap = new Animal();
+	delete invalidHeap;
+#endif
+
 	std::cout << RED
 		<< "\n==================================================\n"
 		<< "                  CPP04 EX02 TESTS\n"
@@ -20,26 +33,33 @@ int main(void)
 
 	Dog dog;
 	Cat cat;
+	const Animal &dogRef = dog;
+	const Animal &catRef = cat;
+	std::cout << "Abstract base references are valid:\n";
+	dogRef.makeSound();
+	catRef.makeSound();
 
 	std::cout << "\nTypes:\n";
 	std::cout << "Dog:    " << dog.getType() << std::endl;
 	std::cout << "Cat:    " << cat.getType() << std::endl;
 
+
 	// =========================================================
-	// MAKE SOUND TEST
+	// MAKE SOUND
 	// =========================================================
 	std::cout << RED
 		<< "\n========== MAKE SOUND TEST ==========\n\n"
 		<< RESET;
 
-	std::cout << "Dog:\n";
+	std::cout << "\nDog:\n";
 	dog.makeSound();
 
 	std::cout << "\nCat:\n";
 	cat.makeSound();
 
+
 	// =========================================================
-	// BRAIN TEST
+	// BRAIN CONSTRUCTION
 	// =========================================================
 	std::cout << RED
 		<< "\n========== BRAIN TEST ==========\n\n"
@@ -48,21 +68,28 @@ int main(void)
 	std::cout << "Dog Brain address: " << dog.getBrain() << std::endl;
 	std::cout << "Cat Brain address: " << cat.getBrain() << std::endl;
 
-	dog.getBrain()->getIdeas()[0] = "Dog Idea";
-	cat.getBrain()->getIdeas()[0] = "Cat Idea";
-
-	std::cout << "\nDog first idea:\n";
+	std::cout << "\nFirst Dog idea:\n";
 	std::cout << dog.getBrain()->getIdeas()[0] << std::endl;
 
-	std::cout << "\nCat first idea:\n";
-	std::cout << cat.getBrain()->getIdeas()[0] << std::endl;
+	std::cout << "\nLast Dog idea:\n";
+	std::cout << dog.getBrain()->getIdeas()[99] << std::endl;
+
 
 	// =========================================================
-	// COPY CONSTRUCTOR TEST
+	// COPY CONSTRUCTOR
 	// =========================================================
 	std::cout << RED
 		<< "\n========== COPY CONSTRUCTOR TEST ==========\n\n"
 		<< RESET;
+
+	// Set distinct contents BEFORE copying, not after.
+	for (int i = 0; i < 100; i++)
+	{
+		std::ostringstream label;
+		label << i;
+		dog.getBrain()->getIdeas()[i] = "Dog original idea " + label.str();
+		cat.getBrain()->getIdeas()[i] = "Cat original idea " + label.str();
+	}
 
 	std::cout << "Copying Dog...\n";
 	Dog dogCopy(dog);
@@ -71,8 +98,8 @@ int main(void)
 	Cat catCopy(cat);
 
 	std::cout << "\nCopied types:\n";
-	std::cout << "Dog copy: " << dogCopy.getType() << std::endl;
-	std::cout << "Cat copy: " << catCopy.getType() << std::endl;
+	std::cout << "Dog copy:    " << dogCopy.getType() << std::endl;
+	std::cout << "Cat copy:    " << catCopy.getType() << std::endl;
 
 	std::cout << "\nBrain addresses:\n";
 	std::cout << "Original Dog Brain: " << dog.getBrain() << std::endl;
@@ -81,178 +108,175 @@ int main(void)
 	std::cout << "\nOriginal Cat Brain: " << cat.getBrain() << std::endl;
 	std::cout << "Copied Cat Brain:   " << catCopy.getBrain() << std::endl;
 
+
 	// =========================================================
-	// DEEP COPY TEST
+	// DEEP COPY - COPY CONSTRUCTOR
 	// =========================================================
 	std::cout << RED
 		<< "\n========== DEEP COPY TEST ==========\n\n"
 		<< RESET;
 
-	dog.getBrain()->getIdeas()[0] = "Original Dog Idea";
-	dogCopy.getBrain()->getIdeas()[0] = "Copied Dog Idea";
+	bool dogCopyOK = dog.getBrain() != dogCopy.getBrain();
+	bool catCopyOK = cat.getBrain() != catCopy.getBrain();
 
-	std::cout << "Original Dog idea:\n";
-	std::cout << dog.getBrain()->getIdeas()[0] << std::endl;
+	for (int i = 0; i < 100; i++)
+	{
+		if (dog.getBrain()->getIdeas()[i] != dogCopy.getBrain()->getIdeas()[i])
+			dogCopyOK = false;
+		if (cat.getBrain()->getIdeas()[i] != catCopy.getBrain()->getIdeas()[i])
+			catCopyOK = false;
+	}
 
-	std::cout << "\nCopied Dog idea:\n";
-	std::cout << dogCopy.getBrain()->getIdeas()[0] << std::endl;
+	dogCopy.getBrain()->getIdeas()[0] = "Modified Dog copy";
+	catCopy.getBrain()->getIdeas()[99] = "Modified Cat copy";
 
-	if (dog.getBrain()->getIdeas()[0]
-		!= dogCopy.getBrain()->getIdeas()[0]
-		&& dog.getBrain() != dogCopy.getBrain())
-		std::cout << "\nSUCCESS: Dog copy has an independent Brain.\n";
+	dogCopyOK = dogCopyOK && dog.getBrain()->getIdeas()[0] == "Dog original idea 0";
+	catCopyOK = catCopyOK && cat.getBrain()->getIdeas()[99] == "Cat original idea 99";
 
-	cat.getBrain()->getIdeas()[0] = "Original Cat Idea";
-	catCopy.getBrain()->getIdeas()[0] = "Copied Cat Idea";
-
-	std::cout << "\nOriginal Cat idea:\n";
-	std::cout << cat.getBrain()->getIdeas()[0] << std::endl;
-
-	std::cout << "\nCopied Cat idea:\n";
-	std::cout << catCopy.getBrain()->getIdeas()[0] << std::endl;
-
-	if (cat.getBrain()->getIdeas()[0]
-		!= catCopy.getBrain()->getIdeas()[0]
-		&& cat.getBrain() != catCopy.getBrain())
-		std::cout << "\nSUCCESS: Cat copy has an independent Brain.\n";
+	std::cout << "Original Dog idea: " << dog.getBrain()->getIdeas()[0] << std::endl;
+	std::cout << "Copied Dog idea:   " << dogCopy.getBrain()->getIdeas()[0] << std::endl;
+	std::cout << "Original Cat idea: " << cat.getBrain()->getIdeas()[99] << std::endl;
+	std::cout << "Copied Cat idea:   " << catCopy.getBrain()->getIdeas()[99] << std::endl;
+	std::cout << (dogCopyOK ? "SUCCESS: Dog copy has independent, copied contents.\n"
+						  : "ERROR: Dog copy failed.\n");
+	std::cout << (catCopyOK ? "SUCCESS: Cat copy has independent, copied contents.\n"
+						  : "ERROR: Cat copy failed.\n");
 
 	// =========================================================
-	// ASSIGNMENT OPERATOR TEST
+	// ASSIGNMENT OPERATOR
 	// =========================================================
 	std::cout << RED
 		<< "\n========== ASSIGNMENT OPERATOR TEST ==========\n\n"
 		<< RESET;
 
-	Dog assignedDog;
-	Cat assignedCat;
+	Dog dogAssigned;
+	Cat catAssigned;
 
-	assignedDog = dog;
-	assignedCat = cat;
+	dogAssigned = dog;
+	catAssigned = cat;
 
 	std::cout << "After assignment:\n";
-	std::cout << "Dog: " << assignedDog.getType() << std::endl;
-	std::cout << "Cat: " << assignedCat.getType() << std::endl;
+	std::cout << "Dog:    " << dogAssigned.getType() << std::endl;
+	std::cout << "Cat:    " << catAssigned.getType() << std::endl;
+
 
 	// =========================================================
-	// ASSIGNMENT DEEP COPY TEST
+	// DEEP COPY - ASSIGNMENT
 	// =========================================================
 	std::cout << RED
 		<< "\n========== ASSIGNMENT DEEP COPY TEST ==========\n\n"
 		<< RESET;
 
-	assignedDog.getBrain()->getIdeas()[0] = "Assigned Dog Idea";
+	// Change the source and destination, then assign over existing storage.
+	dog.getBrain()->getIdeas()[1] = "Assigned Dog Idea";
+	cat.getBrain()->getIdeas()[1] = "Assigned Cat Idea";
+	dogAssigned.getBrain()->getIdeas()[1] = "Old Dog destination";
+	catAssigned.getBrain()->getIdeas()[1] = "Old Cat destination";
 
-	std::cout << "Original Dog idea:\n";
-	std::cout << dog.getBrain()->getIdeas()[0] << std::endl;
+	dogAssigned = dog;
+	catAssigned = cat;
 
-	std::cout << "\nAssigned Dog idea:\n";
-	std::cout << assignedDog.getBrain()->getIdeas()[0] << std::endl;
+	bool dogAssignOK = dog.getBrain() != dogAssigned.getBrain();
+	bool catAssignOK = cat.getBrain() != catAssigned.getBrain();
 
-	if (dog.getBrain()->getIdeas()[0]
-		!= assignedDog.getBrain()->getIdeas()[0]
-		&& dog.getBrain() != assignedDog.getBrain())
-		std::cout << "\nSUCCESS: Dog assignment is a deep copy.\n";
+	for (int i = 0; i < 100; i++)
+	{
+		if (dog.getBrain()->getIdeas()[i] != dogAssigned.getBrain()->getIdeas()[i])
+			dogAssignOK = false;
+		if (cat.getBrain()->getIdeas()[i] != catAssigned.getBrain()->getIdeas()[i])
+			catAssignOK = false;
+	}
 
-	assignedCat.getBrain()->getIdeas()[0] = "Assigned Cat Idea";
+	dogAssigned.getBrain()->getIdeas()[1] = "Modified Assigned Dog Idea";
+	catAssigned.getBrain()->getIdeas()[1] = "Modified Assigned Cat Idea";
 
-	std::cout << "\nOriginal Cat idea:\n";
-	std::cout << cat.getBrain()->getIdeas()[0] << std::endl;
+	dogAssignOK = dogAssignOK && dog.getBrain()->getIdeas()[1] == "Assigned Dog Idea";
+	catAssignOK = catAssignOK && cat.getBrain()->getIdeas()[1] == "Assigned Cat Idea";
 
-	std::cout << "\nAssigned Cat idea:\n";
-	std::cout << assignedCat.getBrain()->getIdeas()[0] << std::endl;
-
-	if (cat.getBrain()->getIdeas()[0]
-		!= assignedCat.getBrain()->getIdeas()[0]
-		&& cat.getBrain() != assignedCat.getBrain())
-		std::cout << "\nSUCCESS: Cat assignment is a deep copy.\n";
+	std::cout << "Original Dog idea: " << dog.getBrain()->getIdeas()[1] << std::endl;
+	std::cout << "Assigned Dog idea: " << dogAssigned.getBrain()->getIdeas()[1] << std::endl;
+	std::cout << "Original Cat idea: " << cat.getBrain()->getIdeas()[1] << std::endl;
+	std::cout << "Assigned Cat idea: " << catAssigned.getBrain()->getIdeas()[1] << std::endl;
+	std::cout << (dogAssignOK ? "SUCCESS: Dog assignment is a deep copy.\n"
+							  : "ERROR: Dog assignment failed.\n");
+	std::cout << (catAssignOK ? "SUCCESS: Cat assignment is a deep copy.\n"
+							  : "ERROR: Cat assignment failed.\n");
 
 	// =========================================================
-	// SELF ASSIGNMENT TEST
+	// SELF ASSIGNMENT
 	// =========================================================
 	std::cout << RED
 		<< "\n========== SELF ASSIGNMENT TEST ==========\n\n"
 		<< RESET;
 
-	dog = dog;
-	cat = cat;
+	Dog &samedog = dog;
+	dog = samedog;
+	Cat &samecat = cat;
+	cat = samecat;
 
-	std::cout << "Self-assignment completed successfully.\n";
+	bool selfOK = dog.getBrain()->getIdeas()[1] == "Assigned Dog Idea"
+		&& cat.getBrain()->getIdeas()[1] == "Assigned Cat Idea";
+	std::cout << (selfOK ? "SUCCESS: Self-assignment preserved contents.\n"
+						 : "ERROR: Self-assignment changed contents.\n");
 
 	std::cout << "\nTypes after self-assignment:\n";
-	std::cout << "Dog: " << dog.getType() << std::endl;
-	std::cout << "Cat: " << cat.getType() << std::endl;
+	std::cout << "Dog:    " << dog.getType() << std::endl;
+	std::cout << "Cat:    " << cat.getType() << std::endl;
+
 
 	// =========================================================
-	// POLYMORPHISM TEST
+	// POLYMORPHISM
 	// =========================================================
 	std::cout << RED
 		<< "\n========== POLYMORPHISM TEST ==========\n\n"
 		<< RESET;
 
-	Animal *animalDog = &dog;
-	Animal *animalCat = &cat;
+	const Animal *animalPtr;
 
-	std::cout << "Animal pointer -> Dog:\n";
-	std::cout << "Type: " << animalDog->getType() << std::endl;
-	animalDog->makeSound();
+	animalPtr = &dog;
+
+	std::cout << "\nAnimal pointer -> Dog:\n";
+	std::cout << "Type: " << animalPtr->getType() << std::endl;
+	animalPtr->makeSound();
+
+	animalPtr = &cat;
 
 	std::cout << "\nAnimal pointer -> Cat:\n";
-	std::cout << "Type: " << animalCat->getType() << std::endl;
-	animalCat->makeSound();
+	std::cout << "Type: " << animalPtr->getType() << std::endl;
+	animalPtr->makeSound();
+
 
 	// =========================================================
-	// HEAP POLYMORPHISM TEST
-	// =========================================================
-	std::cout << RED
-		<< "\n========== HEAP POLYMORPHISM TEST ==========\n\n"
-		<< RESET;
-
-	Animal *heapDog = new Dog();
-	Animal *heapCat = new Cat();
-
-	std::cout << "Dog through Animal pointer:\n";
-	std::cout << "Type: " << heapDog->getType() << std::endl;
-	heapDog->makeSound();
-
-	std::cout << "\nCat through Animal pointer:\n";
-	std::cout << "Type: " << heapCat->getType() << std::endl;
-	heapCat->makeSound();
-
-	std::cout << "\nDeleting Dog through Animal pointer...\n";
-	delete heapDog;
-
-	std::cout << "\nDeleting Cat through Animal pointer...\n";
-	delete heapCat;
-
-	// =========================================================
-	// ANIMAL ARRAY TEST
+	// ANIMAL ARRAY
 	// =========================================================
 	std::cout << RED
 		<< "\n========== ANIMAL ARRAY TEST ==========\n\n"
 		<< RESET;
 
+	const int SIZE = 10;
+	const Animal *animals[SIZE];
+
 	std::cout << "Creating 5 Dogs and 5 Cats...\n\n";
 
-	Animal *animals[10];
-
-	for (int i = 0; i < 5; i++)
+	for (int i = 0; i < SIZE / 2; i++)
 		animals[i] = new Dog();
 
-	for (int i = 5; i < 10; i++)
+	for (int i = SIZE / 2; i < SIZE; i++)
 		animals[i] = new Cat();
 
 	std::cout << "Testing every Animal in the array:\n\n";
 
-	for (int i = 0; i < 10; i++)
+	for (int i = 0; i < SIZE; i++)
 	{
 		std::cout << "Animal [" << i << "] -> "
-			<< animals[i]->getType() << ": ";
+				  << animals[i]->getType() << ": ";
 
 		animals[i]->makeSound();
 	}
 
+
 	// =========================================================
-	// DELETE AS ANIMAL TEST
+	// DELETE AS ANIMALS
 	// =========================================================
 	std::cout << RED
 		<< "\n========== DELETE AS ANIMAL TEST ==========\n\n"
@@ -260,10 +284,14 @@ int main(void)
 
 	std::cout << "Deleting every Animal through Animal pointers...\n\n";
 
-	for (int i = 0; i < 10; i++)
+	for (int i = 0; i < SIZE; i++)
+	{
 		delete animals[i];
+		animals[i] = NULL;
+	}
 
 	std::cout << "\nAll Animals deleted.\n";
+
 
 	// =========================================================
 	// DESTRUCTOR / CHAINING TEST
@@ -282,14 +310,47 @@ int main(void)
 		std::cout << "\nLeaving scope...\n";
 	}
 
-	// =========================================================
-	// END
-	// =========================================================
+	std::cout << RED << "\n========== COPY REMAINS VALID AFTER SOURCE DESTRUCTION ==========\n\n" << RESET;
+
+	Dog survivor;
+	{
+		Dog temporary;
+		temporary.getBrain()->getIdeas()[99] = "Surviving dog idea";
+		survivor = temporary;
+	}
+	Cat *catSurvivor;
+	{
+		Cat temporary;
+		temporary.getBrain()->getIdeas()[99] = "Surviving cat idea";
+		catSurvivor = new Cat(temporary);
+	}
+	bool lifetimeOK = survivor.getBrain()->getIdeas()[99] == "Surviving dog idea"
+		&& catSurvivor->getBrain()->getIdeas()[99] == "Surviving cat idea";
+	delete catSurvivor;
+	std::cout << (lifetimeOK ? "SUCCESS: Copies survive source destruction.\n"
+							   : "ERROR: Lifetime test failed.\n");
+
+	std::cout << "\nConst access test:\n";
+	const Dog &readOnlyDog = dog;
+	const Cat &readOnlyCat = cat;
+	std::cout << readOnlyDog.getBrain()->getIdeas()[0] << std::endl;
+	std::cout << readOnlyCat.getBrain()->getIdeas()[0] << std::endl;
+	// If you add const getter overloads, uncommenting either of these
+	// should fail compilation:
+	// readOnlyDog.getBrain()->getIdeas()[0] = "Invalid mutation";
+	// readOnlyCat.getBrain()->getIdeas()[0] = "Invalid mutation";
+
+	std::cout << "\nWrong hierarchy regression test:\n";
+	WrongCat wrongCat;
+	const WrongAnimal &wrong = wrongCat;
+	wrong.makeSound(); // WrongAnimal sound
+
 	std::cout << RED
 		<< "\n==================================================\n"
 		<< "                    END TESTS\n"
 		<< "==================================================\n\n"
 		<< RESET;
 
-	return (0);
+	return (!(dogCopyOK && catCopyOK && dogAssignOK && catAssignOK
+		&& selfOK && lifetimeOK));
 }

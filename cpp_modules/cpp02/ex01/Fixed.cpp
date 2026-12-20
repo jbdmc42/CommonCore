@@ -23,7 +23,7 @@ Fixed::~Fixed( void ) {
 
 Fixed::Fixed( const int intVal) {
 	std::cout << "Int constructor called" << std::endl;
-	this->_rawBits = intVal << _fractionalBits;
+	this->_rawBits = intVal * (1 << _fractionalBits);
 }
 
 Fixed::Fixed( const float floatVal) {
@@ -44,7 +44,7 @@ float Fixed::toFloat( void ) const {
 }
 
 int Fixed::toInt( void ) const {
-	return (this->_rawBits >> _fractionalBits);
+	return (this->_rawBits / (1 << _fractionalBits));
 }
 
 std::ostream &operator<<( std::ostream &out, const Fixed &fixed ) {

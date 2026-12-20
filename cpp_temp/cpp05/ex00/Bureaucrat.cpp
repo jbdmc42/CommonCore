@@ -10,13 +10,13 @@ Bureaucrat::Bureaucrat( const std::string name, int grade )
 
 	this->_grade = grade;
 
-	std::cout << CYAN << " >>> Constructor called <<< " << RESET << std::endl;
+	std::cout << CYAN << " >>> Bureaucrat constructor called <<< " << RESET << std::endl;
 }
 
 Bureaucrat::Bureaucrat( const Bureaucrat &other )
 	: _name(other._name), _grade(other._grade)
 {
-	std::cout << CYAN << " >>> Copy constructor called <<< " << RESET << std::endl;
+	std::cout << CYAN << " >>> Bureaucrat copy constructor called <<< " << RESET << std::endl;
 }
 
 Bureaucrat &Bureaucrat::operator=( const Bureaucrat &other )
@@ -29,7 +29,7 @@ Bureaucrat &Bureaucrat::operator=( const Bureaucrat &other )
 
 Bureaucrat::~Bureaucrat( void )
 {
-	std::cout << RED << "\n >>> Destructor called <<< " << RESET << std::endl;
+	std::cout << RED << "\n >>> Bureaucrat destructor called <<< " << RESET << std::endl;
 }
 
 
@@ -84,8 +84,7 @@ const char *Bureaucrat::GradeTooLowException::what() const throw()
 // Insertion Operator Overload
 std::ostream &operator<<(std::ostream &out, const Bureaucrat &bureaucrat)
 {
-	out << BROWNISH << "\n===== Bureaucrat =====\n"
-		<< RED << bureaucrat.getName() 
+	out << "\n" << RED << bureaucrat.getName() 
 		<< WHITE << "'s grade is " 
 		<< RED << bureaucrat.getGrade() << WHITE << "." << RESET;
 	return (out);
