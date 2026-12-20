@@ -84,8 +84,9 @@ const char *Bureaucrat::GradeTooLowException::what() const throw()
 // Insertion Operator Overload
 std::ostream &operator<<(std::ostream &out, const Bureaucrat &bureaucrat)
 {
-	out << "\n" << RED << bureaucrat.getName() 
+	out << BROWNISH << "\n===== Bureaucrat ====="
+		<< PURPLE << bureaucrat.getName() 
 		<< WHITE << "'s grade is " 
-		<< RED << bureaucrat.getGrade() << WHITE << "." << RESET;
+		<< RED << bureaucrat.getGrade() << WHITE << ".\n" << RESET;
 	return (out);
 }

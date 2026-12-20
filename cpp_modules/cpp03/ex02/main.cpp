@@ -140,22 +140,41 @@ int main(void)
 		<< "\n========== SELF ASSIGNMENT TEST ==========\n\n"
 		<< RESET;
 
-	Assigned = Assigned;
+	/* CLang compiler flags object self assignment so, in order to do a self assign, we instead save a reference of the object and then assign it to the reference */
+	const FragTrap &assRef = Assigned;
+	Assigned = assRef;
 
 	Assigned.debug_func();
 
 	// =========================================================
-	// DESTRUCTOR / CHAINING
+	// ASSIGNMENT CHAINING
 	// =========================================================
 	std::cout << RED
-		<< "\n========== DESTRUCTOR / CHAINING TEST ==========\n\n"
+		<< "\n========== ASSIGNMENT CHAINING TEST ==========\n\n"
+		<< RESET;
+
+	FragTrap First("First");
+	FragTrap Second("Second");
+
+	First = Second = Original;
+
+	First.debug_func();
+	Second.debug_func();
+
+	// =========================================================
+	// DESTRUCTOR
+	// =========================================================
+	std::cout << RED
+		<< "\n========== DESTRUCTOR TEST ==========\n\n"
 		<< RESET;
 
 	{
-		FragTrap Temporary("TemporaryFrag");
+		FragTrap Temporary("Temporary");
 
 		Temporary.highFivesGuys();
 	}
+
+	// Temporary should have been destroyed at the end of its scope.
 
 	std::cout << RED
 		<< "\n==================================================\n"

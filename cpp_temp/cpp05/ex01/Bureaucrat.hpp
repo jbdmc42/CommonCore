@@ -12,6 +12,7 @@
 #include <string>
 #include <cstring>
 #include <cstdlib>
+#include <exception>
 
 #include "Form.hpp"
 

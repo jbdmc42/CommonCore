@@ -10,13 +10,13 @@ Bureaucrat::Bureaucrat( const std::string name, int grade )
 
 	this->_grade = grade;
 
-	std::cout << CYAN << " >>> Constructor called <<< " << RESET << std::endl;
+	std::cout << CYAN << " >>> Bureaucrat constructor called <<< " << RESET << std::endl;
 }
 
 Bureaucrat::Bureaucrat( const Bureaucrat &other )
 	: _name(other._name), _grade(other._grade)
 {
-	std::cout << CYAN << " >>> Copy constructor called <<< " << RESET << std::endl;
+	std::cout << CYAN << " >>> Bureaucrat copy constructor called <<< " << RESET << std::endl;
 }
 
 Bureaucrat &Bureaucrat::operator=( const Bureaucrat &other )
@@ -29,7 +29,7 @@ Bureaucrat &Bureaucrat::operator=( const Bureaucrat &other )
 
 Bureaucrat::~Bureaucrat( void )
 {
-	std::cout << RED << " >>> Destructor called <<< " << RESET << std::endl;
+	std::cout << RED << " >>> Bureaucrat destructor called <<< " << RESET << std::endl;
 }
 
 
@@ -77,21 +77,21 @@ void	Bureaucrat::signForm(Form &form)
 // Exceptions
 const char *Bureaucrat::GradeTooHighException::what() const throw()
 {
-	return ("\n\nBureaucrat grade is \033[1;31mtoo high\033[0m.\n\n");
+	return ("\n\n\033[1;33mException: \033[0mBureaucrat grade is \033[1;31mtoo high\033[0m.\n\n");
 }
 
 const char *Bureaucrat::GradeTooLowException::what() const throw()
 {
-	return ("\n\nBureaucrat grade is \033[1;31mtoo low\033[0m.\n\n");
+	return ("\n\n\033[1;33mException: \033[0mBureaucrat grade is \033[1;31mtoo low\033[0m.\n\n");
 }
 
 
 // Insertion Operator Overload
 std::ostream &operator<<(std::ostream &out, const Bureaucrat &bureaucrat)
 {
-	out << BROWNISH << "\n===== Bureaucrat =====\n"
-		<< RED << bureaucrat.getName() 
+	out << BROWNISH << "\n===== Bureaucrat ====="
+		<< PURPLE << bureaucrat.getName() 
 		<< WHITE << "'s grade is " 
-		<< RED << bureaucrat.getGrade() << WHITE << "." << RESET;
+		<< RED << bureaucrat.getGrade() << WHITE << ".\n" << RESET;
 	return (out);
 }

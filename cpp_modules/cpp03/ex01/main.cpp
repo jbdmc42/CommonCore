@@ -2,84 +2,191 @@
 
 int main(void)
 {
-	std::cout << RED << "\n========== BASIC SCAVTRAP TEST ==========\n\n";
+    std::cout << RED
+        << "\n==================================================\n"
+        << "                 SCAVTRAP TESTS\n"
+        << "==================================================\n"
+        << RESET;
 
-	ScavTrap Sheriff("Sheriff");
+    // =========================================================
+    // BASIC CONSTRUCTION
+    // =========================================================
+    std::cout << RED
+        << "\n========== BASIC SCAVTRAP TEST ==========\n\n"
+        << RESET;
 
-	Sheriff.debug_func();
+    ScavTrap Sheriff("Sheriff");
 
-	std::cout << RED << "\n========== ATTACK TEST ==========\n\n";
+    // Expected: 100 HP, 50 energy points, 20 attack damage.
+    Sheriff.debug_func();
 
-	Sheriff.attack("Bandit");
-	Sheriff.debug_func();
+    // =========================================================
+    // ATTACK
+    // =========================================================
+    std::cout << RED
+        << "\n========== ATTACK TEST ==========\n\n"
+        << RESET;
 
-	std::cout << RED << "\n========== GUARD GATE TEST ==========\n\n";
+    Sheriff.attack("Bandit");
+    Sheriff.debug_func();
 
-	Sheriff.guardGate();
+    // =========================================================
+    // GUARD GATE
+    // =========================================================
+    std::cout << RED
+        << "\n========== GUARD GATE TEST ==========\n\n"
+        << RESET;
 
-	std::cout << RED << "\n========== DAMAGE / REPAIR TEST ==========\n\n";
+    Sheriff.guardGate();
 
-	Sheriff.takeDamage(30);
-	Sheriff.debug_func();
+    // =========================================================
+    // DAMAGE / REPAIR
+    // =========================================================
+    std::cout << RED
+        << "\n========== DAMAGE / REPAIR TEST ==========\n\n"
+        << RESET;
 
-	Sheriff.beRepaired(10);
-	Sheriff.debug_func();
+    Sheriff.takeDamage(30);
+    Sheriff.debug_func();
 
-	std::cout << RED << "\n========== DEATH TEST ==========\n\n";
+    Sheriff.beRepaired(10);
+    Sheriff.debug_func();
 
-	Sheriff.takeDamage(1000);
-	Sheriff.debug_func();
+    // =========================================================
+    // DEATH
+    // =========================================================
+    std::cout << RED
+        << "\n========== DEATH TEST ==========\n\n"
+        << RESET;
 
-	Sheriff.attack("Bandit");
-	Sheriff.beRepaired(10);
+    Sheriff.takeDamage(1000);
+    Sheriff.debug_func();
 
-	std::cout << RED << "\n========== RESET TEST ==========\n\n";
+    // Both should fail because Sheriff is dead.
+    Sheriff.attack("Bandit");
+    Sheriff.beRepaired(10);
+    Sheriff.debug_func();
 
-	Sheriff.reset();
-	Sheriff.debug_func();
+    // =========================================================
+    // RESET
+    // =========================================================
+    std::cout << RED
+        << "\n========== RESET TEST ==========\n\n"
+        << RESET;
 
-	std::cout << RED << "\n========== ENERGY TEST ==========\n\n";
+    Sheriff.reset();
 
-	for (int i = 0; i < 50; i++)
-		Sheriff.attack("Bandit");
+    // Expected: 100 HP, 50 energy points, 20 attack damage.
+    Sheriff.debug_func();
 
-	Sheriff.debug_func();
+    // =========================================================
+    // ENERGY
+    // =========================================================
+    std::cout << RED
+        << "\n========== ENERGY TEST ==========\n\n"
+        << RESET;
 
-	// Should fail because energy is 0
-	Sheriff.attack("Bandit");
+    // 50 energy points -> 50 attacks.
+    for (int i = 0; i < 50; i++)
+        Sheriff.attack("Bandit");
 
-	// Should also fail because energy is 0
-	Sheriff.beRepaired(10);
+    Sheriff.debug_func();
 
-	std::cout << RED << "\n========== COPY CONSTRUCTOR TEST ==========\n\n";
+    // Both should fail because energy is 0.
+    Sheriff.attack("Bandit");
+    Sheriff.beRepaired(1);
+    Sheriff.debug_func();
 
-	ScavTrap Original("Original");
+    // =========================================================
+    // COPY CONSTRUCTOR
+    // =========================================================
+    std::cout << RED
+        << "\n========== COPY CONSTRUCTOR TEST ==========\n\n"
+        << RESET;
 
-	Original.takeDamage(25);
-	Original.attack("Bandit");
+    ScavTrap Original("Original");
 
-	ScavTrap Copy(Original);
+    Original.takeDamage(25);
+    Original.attack("Bandit");
 
-	Copy.debug_func();
+    std::cout << "Creating Copy from Original...\n";
 
-	std::cout << RED << "\n========== ASSIGNMENT OPERATOR TEST ==========\n\n";
+    ScavTrap Copy(Original);
 
-	ScavTrap Assigned("Assigned");
+    std::cout << "\nOriginal:\n";
+    Original.debug_func();
 
-	Assigned.debug_func();
+    std::cout << "Copy:\n";
+    Copy.debug_func();
 
-	Assigned = Original;
+    // =========================================================
+    // ASSIGNMENT OPERATOR
+    // =========================================================
+    std::cout << RED
+        << "\n========== ASSIGNMENT OPERATOR TEST ==========\n\n"
+        << RESET;
 
-	Assigned.debug_func();
+    ScavTrap Assigned("Assigned");
 
-	std::cout << RED << "\n========== DESTRUCTOR / CHAINING TEST ==========\n\n";
+    std::cout << "Before assignment:\n";
+    Assigned.debug_func();
 
-	{
-		ScavTrap Temporary("Temporary");
-		Temporary.guardGate();
-	}
+    Assigned = Original;
 
-	std::cout << RED << "\n========== END ==========\n\n";
+    std::cout << "After assignment:\n";
+    Assigned.debug_func();
 
-	return (0);
+    // =========================================================
+    // SELF ASSIGNMENT
+    // =========================================================
+    std::cout << RED
+        << "\n========== SELF ASSIGNMENT TEST ==========\n\n"
+        << RESET;
+
+    // Use a reference to avoid Clang's direct self-assignment warning.
+    const ScavTrap &assRef = Assigned;
+    Assigned = assRef;
+
+    Assigned.debug_func();
+
+    // =========================================================
+    // ASSIGNMENT CHAINING
+    // =========================================================
+    std::cout << RED
+        << "\n========== ASSIGNMENT CHAINING TEST ==========\n\n"
+        << RESET;
+
+    ScavTrap First("First");
+    ScavTrap Second("Second");
+
+    First = Second = Original;
+
+    std::cout << "First:\n";
+    First.debug_func();
+
+    std::cout << "Second:\n";
+    Second.debug_func();
+
+    // =========================================================
+    // DESTRUCTOR
+    // =========================================================
+    std::cout << RED
+        << "\n========== DESTRUCTOR TEST ==========\n\n"
+        << RESET;
+
+    {
+        ScavTrap Temporary("Temporary");
+
+        Temporary.guardGate();
+    }
+
+    // Temporary should have been destroyed at the end of its scope.
+
+    std::cout << RED
+        << "\n==================================================\n"
+        << "                    END TESTS\n"
+        << "==================================================\n\n"
+        << RESET;
+
+    return (0);
 }

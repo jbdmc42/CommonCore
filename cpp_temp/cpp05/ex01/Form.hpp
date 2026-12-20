@@ -17,6 +17,7 @@
 #include <string>
 #include <cstring>
 #include <cstdlib>
+#include <exception>
 
 #include "Bureaucrat.hpp"
 
@@ -55,20 +56,34 @@ class Form
 		void	checkGrade(int grade);
 
 		// Exceptions
-		class	GradeTooHighException : public std::exception, public 
+		class	GradeTooHighException : public std::exception
 		{
-			private:
-				std::string	_message;
-
 			public:
-				explicit GradeTooHighException(const std::string &message)
-					: _message(message) {}
 				virtual const char *what() const throw();
 		};
 
 		class	GradeTooLowException : public std::exception
 		{
+			private:
+				std::string	_message;
+
 			public:
+				/* 
+				**  The 'explicit' keywork is used so we prevent the user from trying to
+				** do an implicit type conversion:
+				**    IMPLICIT CLASS:
+				**   Example obj(42);		// Valid 
+				**   Example obj = 42;		// Valid
+				**
+				**    EXPLICIT CLASS:
+				**   Example obj(42);		// Valid
+				**   Example obg = 42;		// Compilation error
+				**
+				**  We use 'explicit' so that we do not convert an ordinary string into a
+				** GradeTooLowException type object (we do not create an object)
+				*/
+				explicit GradeTooLowException(const std::string &message);
+        		virtual ~GradeTooLowException() throw();
 				virtual const char *what() const throw();
 		};
 

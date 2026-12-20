@@ -30,4 +30,7 @@ fclean: clean
 
 re: fclean all
 
-.PHONY: all clean fclean re
+run: re
+	./$(NAME)
+
+.PHONY: all clean fclean re run
