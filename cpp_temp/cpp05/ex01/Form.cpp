@@ -25,7 +25,7 @@ Form &Form::operator=( const Form &other )
 
 Form::~Form( void )
 {
-	std::cout << RED << "\n >>> Form destructor called <<< " << RESET << std::endl;
+	std::cout << RED << " >>> Form destructor called <<< " << RESET << std::endl;
 }
 
 
@@ -35,17 +35,17 @@ const std::string	Form::getName( void ) const
 	return (this->_name);
 }
 
-bool		Form::getState( void ) const
+bool	Form::getState( void ) const
 {
 	return (this->_isSigned);
 }
 
-const int	Form::getGradeToSign( void ) const
+int		Form::getGradeToSign( void ) const
 {
 	return (this->_gradeToSign);
 }
 
-const int	Form::getGradeToExecute( void ) const
+int		Form::getGradeToExecute( void ) const
 {
 	return (this->_gradeToExecute);
 }
@@ -85,17 +85,17 @@ void	Form::checkGrade(int grade)
 // Exceptions
 const char *Form::GradeTooHighException::what() const throw()
 {
-	return ("\n\nForm grade is \033[1;31mtoo low\033[0m.\n\n");
+	return ("\n\nForm grade is \033[1;31mtoo low\033[0m.\n");
 }
 
 const char *Form::GradeTooLowException::what() const throw()
 {
-	return ("\n\nForm grade is \033[1;31mtoo low\033[0m.\n\n");
+	return ("\n\nForm grade is \033[1;31mtoo low\033[0m.\n");
 }
 
 const char *Form::FormAlreadySigned::what() const throw()
 {
-	return ("\n\nForm is already signed.\n\n");
+	return ("\n\nForm is already signed.\n");
 }
 
 

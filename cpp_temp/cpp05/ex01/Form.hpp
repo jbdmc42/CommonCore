@@ -21,6 +21,8 @@
 #include "Bureaucrat.hpp"
 
 // Classes
+class Bureaucrat;
+
 class Form
 {
 	private:
@@ -53,9 +55,14 @@ class Form
 		void	checkGrade(int grade);
 
 		// Exceptions
-		class	GradeTooHighException : public std::exception
+		class	GradeTooHighException : public std::exception, public 
 		{
+			private:
+				std::string	_message;
+
 			public:
+				explicit GradeTooHighException(const std::string &message)
+					: _message(message) {}
 				virtual const char *what() const throw();
 		};
 

@@ -15,6 +15,9 @@
 
 #include "Form.hpp"
 
+// Classes
+class Form;
+
 class Bureaucrat
 {
 	private:

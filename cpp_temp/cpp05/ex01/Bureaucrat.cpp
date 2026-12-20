@@ -29,7 +29,7 @@ Bureaucrat &Bureaucrat::operator=( const Bureaucrat &other )
 
 Bureaucrat::~Bureaucrat( void )
 {
-	std::cout << RED << "\n >>> Destructor called <<< " << RESET << std::endl;
+	std::cout << RED << " >>> Destructor called <<< " << RESET << std::endl;
 }
 
 

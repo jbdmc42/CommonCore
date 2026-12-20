@@ -5,6 +5,7 @@ CXX         = c++
 CXXFLAGS    = -Wall -Wextra -Werror -std=c++98
 
 SRCS        = Bureaucrat.cpp \
+			  Form.cpp \
 			  main.cpp
 
 OBJS        = $(SRCS:.cpp=.o)
@@ -28,6 +29,6 @@ fclean: clean
 re: fclean all
 
 run: re
-	./bureaucrat
+	./$(NAME)
 
 .PHONY: all clean fclean re run
