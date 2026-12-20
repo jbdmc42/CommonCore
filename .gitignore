@@ -1,0 +1,9 @@
+# Object files
+*.o
+
+# Executables
+*.out
+*.exe
+
+# VS Code configuration
+.vscode/
