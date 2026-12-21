@@ -15,15 +15,22 @@
 #include <cstring>
 #include <cstdlib>
 
+#include "AForm.hpp"
+
 // Classes
-class ShrubberyCreationForm
+class AForm;
+
+class ShrubberyCreationForm : public AForm
 {
 	private:
-		// Attributes
+		std::string	_target;
+
+	protected:
+		virtual void	executeAction(void) const;
 
 	public:
 		// Orthodox Canonical Form ==> Constructor | Copy constructor | Copy assignment constructor | Destructor
-		ShrubberyCreationForm(void);
+		ShrubberyCreationForm(const std::string &target);
 		ShrubberyCreationForm(const ShrubberyCreationForm &other);
 		ShrubberyCreationForm &operator=(const ShrubberyCreationForm &other);
 		~ShrubberyCreationForm(void);

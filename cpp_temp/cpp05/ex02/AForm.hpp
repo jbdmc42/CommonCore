@@ -36,6 +36,7 @@ class AForm
 		virtual void	executeAction(void) const = 0;
 
 	public:
+		AForm(void);
 		AForm(const std::string name, bool isSigned, const int gradeToSign, const int gradeToExecute);
 		AForm(const AForm &other);
 		AForm &operator=(const AForm &other);

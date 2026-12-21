@@ -1,14 +1,15 @@
 #include "ShrubberyCreationForm.hpp"
 
-ShrubberyCreationForm::ShrubberyCreationForm( void )
+ShrubberyCreationForm::ShrubberyCreationForm( const std::string &target )
+	: AForm("Shrubbery Creation", false, 145, 137), _target(target)
 {
-	std::cout << CYAN << " >>> ShrubberyCreationForm constructor called <<< " << RESET << std::endl;
+	std::cout << CYAN << " >>> Shrubbery Creation Form constructor called <<< " << RESET << std::endl;
 }
 
 ShrubberyCreationForm::ShrubberyCreationForm( const ShrubberyCreationForm &other )
 {
 	*this = other;
-	std::cout << CYAN << " >>> ShrubberyCreationForm copy constructor called <<< " << RESET << std::endl;
+	std::cout << CYAN << " >>> Shrubbery Creation Form copy constructor called <<< " << RESET << std::endl;
 }
 
 ShrubberyCreationForm &ShrubberyCreationForm::operator=( const ShrubberyCreationForm &other )
@@ -21,7 +22,7 @@ ShrubberyCreationForm &ShrubberyCreationForm::operator=( const ShrubberyCreation
 
 ShrubberyCreationForm::~ShrubberyCreationForm( void )
 {
-	std::cout << RED << "\n >>> ShrubberyCreationForm destructor called <<< " << RESET << std::endl;
+	std::cout << RED << "\n >>> Shrubbery Creation Form destructor called <<< " << RESET << std::endl;
 }
 
 

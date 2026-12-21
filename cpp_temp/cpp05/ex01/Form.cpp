@@ -1,5 +1,11 @@
 #include "Form.hpp"
 
+Form::Form( void )
+	: _name("Form"), _isSigned(false), _gradeToSign(75), _gradeToExecute(75)
+{
+	std::cout << CYAN << " >>> Form default constructor called <<< " << RESET << std::endl;	
+}
+
 Form::Form( const std::string name, bool isSigned, const int gradeToSign, const int gradeToExecute )
 	: _name(name), _isSigned(isSigned), _gradeToSign(gradeToSign), _gradeToExecute(gradeToExecute) 
 {

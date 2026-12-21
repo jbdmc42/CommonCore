@@ -1,5 +1,11 @@
 #include "Bureaucrat.hpp"
 
+Bureaucrat::Bureaucrat( void )
+	: _name("Bureaucrat"), _grade(75)
+{
+	std::cout << CYAN << " >>> Bureaucrat default constructor called <<< " << RESET << std::endl;	
+}
+
 Bureaucrat::Bureaucrat( const std::string name, int grade )
 	: _name(name)
 {

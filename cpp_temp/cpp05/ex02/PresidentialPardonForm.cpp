@@ -2,13 +2,13 @@
 
 PresidentialPardonForm::PresidentialPardonForm( void )
 {
-	std::cout << CYAN << " >>> PresidentialPardonForm constructor called <<< " << RESET << std::endl;
+	std::cout << CYAN << " >>> Presidential Pardon Form constructor called <<< " << RESET << std::endl;
 }
 
 PresidentialPardonForm::PresidentialPardonForm( const PresidentialPardonForm &other )
 {
 	*this = other;
-	std::cout << CYAN << " >>> PresidentialPardonForm copy constructor called <<< " << RESET << std::endl;
+	std::cout << CYAN << " >>> Presidential Pardon Form copy constructor called <<< " << RESET << std::endl;
 }
 
 PresidentialPardonForm &PresidentialPardonForm::operator=( const PresidentialPardonForm &other )
@@ -21,7 +21,7 @@ PresidentialPardonForm &PresidentialPardonForm::operator=( const PresidentialPar
 
 PresidentialPardonForm::~PresidentialPardonForm( void )
 {
-	std::cout << RED << "\n >>> PresidentialPardonForm destructor called <<< " << RESET << std::endl;
+	std::cout << RED << "\n >>> Presidential Pardon Form destructor called <<< " << RESET << std::endl;
 }
 
 

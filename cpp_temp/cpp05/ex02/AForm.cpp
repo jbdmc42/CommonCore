@@ -1,5 +1,11 @@
 #include "AForm.hpp"
 
+AForm::AForm( void )
+	: _name("Abstract Form"), _isSigned(false), _gradeToSign(75), _gradeToExecute(75)
+{
+	std::cout << CYAN << " >>> Abstract Form default constructor called <<< " << RESET << std::endl;	
+}
+
 AForm::AForm( const std::string name, bool isSigned, const int gradeToSign, const int gradeToExecute )
 	: _name(name), _isSigned(isSigned), _gradeToSign(gradeToSign), _gradeToExecute(gradeToExecute) 
 {
