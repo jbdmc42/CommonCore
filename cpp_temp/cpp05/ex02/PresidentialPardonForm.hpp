@@ -15,15 +15,23 @@
 #include <cstring>
 #include <cstdlib>
 
+#include "AForm.hpp"
+
 // Classes
-class PresidentialPardonForm
+class AForm;
+
+class PresidentialPardonForm : public AForm
 {
 	private:
-		// Attributes
+		std::string	_target;
+
+	protected:
+		virtual void	executeAction(void) const;
 
 	public:
 		// Orthodox Canonical Form ==> Constructor | Copy constructor | Copy assignment constructor | Destructor
 		PresidentialPardonForm(void);
+		PresidentialPardonForm(const std::string &target);
 		PresidentialPardonForm(const PresidentialPardonForm &other);
 		PresidentialPardonForm &operator=(const PresidentialPardonForm &other);
 		~PresidentialPardonForm(void);

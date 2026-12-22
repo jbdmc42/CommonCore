@@ -30,6 +30,7 @@ class ShrubberyCreationForm : public AForm
 
 	public:
 		// Orthodox Canonical Form ==> Constructor | Copy constructor | Copy assignment constructor | Destructor
+		ShrubberyCreationForm(void);
 		ShrubberyCreationForm(const std::string &target);
 		ShrubberyCreationForm(const ShrubberyCreationForm &other);
 		ShrubberyCreationForm &operator=(const ShrubberyCreationForm &other);
@@ -42,6 +43,16 @@ class ShrubberyCreationForm : public AForm
 		// Member Functions / Methods
 
 		// Exceptions
+		class	FilestreamErrorException : public std::exception
+		{
+			private:
+				std::string	_message;
+
+			public:
+				explicit FilestreamErrorException(const std::string &message);
+				virtual	~FilestreamErrorException() throw();
+				virtual const char *what() const throw();
+		};
 };
 
 // Insertion Operator Overload

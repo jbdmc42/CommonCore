@@ -13,6 +13,9 @@
 #include <cstring>
 #include <cstdlib>
 #include <exception>
+#include <stdexcept>
+#include <fstream>
+#include <ctime>
 
 #include "Form.hpp"
 

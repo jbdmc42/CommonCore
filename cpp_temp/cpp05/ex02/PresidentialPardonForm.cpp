@@ -1,6 +1,13 @@
 #include "PresidentialPardonForm.hpp"
 
 PresidentialPardonForm::PresidentialPardonForm( void )
+	: AForm("Presidential Pardon Form", false, 25, 5), _target("None")
+{
+	std::cout << CYAN << " >>> Default Presidential Pardon Form constructor called <<< " << RESET << std::endl;
+}
+
+PresidentialPardonForm::PresidentialPardonForm( const std::string &target )
+	: AForm("Presidential Pardon Form", false, 25, 5), _target(target)
 {
 	std::cout << CYAN << " >>> Presidential Pardon Form constructor called <<< " << RESET << std::endl;
 }
@@ -14,7 +21,7 @@ PresidentialPardonForm::PresidentialPardonForm( const PresidentialPardonForm &ot
 PresidentialPardonForm &PresidentialPardonForm::operator=( const PresidentialPardonForm &other )
 {
 	if (this != &other) {
-		// Copy your attributes here
+		_target = other._target;
 	}
 	return (*this);
 }

@@ -15,15 +15,23 @@
 #include <cstring>
 #include <cstdlib>
 
+#include "AForm.hpp"
+
 // Classes
-class RobotomyRequestForm
+class AForm;
+
+class RobotomyRequestForm : public AForm
 {
 	private:
-		// Attributes
+		std::string	_target;
+
+	protected:
+		virtual void	executeAction(void) const;
 
 	public:
 		// Orthodox Canonical Form ==> Constructor | Copy constructor | Copy assignment constructor | Destructor
 		RobotomyRequestForm(void);
+		RobotomyRequestForm(const std::string &target);
 		RobotomyRequestForm(const RobotomyRequestForm &other);
 		RobotomyRequestForm &operator=(const RobotomyRequestForm &other);
 		~RobotomyRequestForm(void);
@@ -35,6 +43,16 @@ class RobotomyRequestForm
 		// Member Functions / Methods
 
 		// Exceptions
+		class	FilestreamErrorException : public std::exception
+		{
+			private:
+				std::string	_message;
+
+			public:
+				explicit FilestreamErrorException(const std::string &message);
+				virtual ~FilestreamErrorException() throw();
+				virtual const char *what() const throw();
+		};
 };
 
 // Insertion Operator Overload

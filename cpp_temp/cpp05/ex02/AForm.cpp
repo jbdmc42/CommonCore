@@ -77,15 +77,15 @@ void	AForm::beSigned(Bureaucrat &bureaucrat)
 		throw GradeTooLowException("\n\n\033[1;33mException: \033[0mBureaucrat grade is \033[1;31mtoo low\033[0m. Cannot sign form.\n");
 }
 
-void	AForm::executeAction( void ) const
-{
-
-}
-
 void	AForm::execute(const Bureaucrat &executor) const
 {
 	if (!this->_isSigned)
-		throw FormNotSignedException();
+		throw AForm::FormNotSignedException();
+	
+	if (executor.getGrade() > this->_gradeToExecute)
+		throw GradeTooLowException("\n\n\033[1;33mException: \033[0mBureaucrat grade is \033[1;31mtoo low\033[0m. Cannot execute form.\n");
+	
+	executeAction();
 }
 
 void	AForm::checkGrade(int grade)
@@ -103,8 +103,8 @@ const char *AForm::GradeTooHighException::what() const throw()
 	return ("\n\n\033[1;33mException: \033[0mForm grade is \033[1;31mtoo high\033[0m.\n");
 }
 
-AForm::GradeTooLowException::GradeTooLowException(
-    const std::string &message) : _message(message)
+AForm::GradeTooLowException::GradeTooLowException(const std::string &message) 
+	: _message(message)
 {
 }
 

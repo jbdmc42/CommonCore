@@ -1,6 +1,13 @@
 #include "RobotomyRequestForm.hpp"
 
 RobotomyRequestForm::RobotomyRequestForm( void )
+	: AForm("Robotomy Request Form", false, 72, 45), _target("None")
+{
+	std::cout << CYAN << " >>> Default Robotomy Request Form constructor called <<< " << RESET << std::endl;
+}
+
+RobotomyRequestForm::RobotomyRequestForm( const std::string &target )
+	: AForm("Robotomy Request Form", false, 72, 45), _target(target)
 {
 	std::cout << CYAN << " >>> Robotomy Request Form constructor called <<< " << RESET << std::endl;
 }
@@ -14,7 +21,7 @@ RobotomyRequestForm::RobotomyRequestForm( const RobotomyRequestForm &other )
 RobotomyRequestForm &RobotomyRequestForm::operator=( const RobotomyRequestForm &other )
 {
 	if (this != &other) {
-		// Copy your attributes here
+		_target = other._target;
 	}
 	return (*this);
 }
@@ -35,7 +42,19 @@ RobotomyRequestForm::~RobotomyRequestForm( void )
 
 
 // Exceptions
+RobotomyRequestForm::FilestreamErrorException::FilestreamErrorException(const std::string &message)
+	: _message(message)
+{
+}
 
+RobotomyRequestForm::FilestreamErrorException::~FilestreamErrorException() throw()
+{
+}
+
+const char *RobotomyRequestForm::FilestreamErrorException::what() const throw()
+{
+	return (_message.c_str());
+}
 
 // Insertion Operator Overload
 std::ostream &operator<<(std::ostream &out, const RobotomyRequestForm &robotomyrequestform)
