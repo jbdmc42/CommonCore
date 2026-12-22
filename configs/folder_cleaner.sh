@@ -1,0 +1,1 @@
+for dir in ex[0-9][0-9]/; do make fclean -s -C "$dir"; done

@@ -1,0 +1,1 @@
+for dir in ex[0-9][0-9]/; do make -s -C "$dir"; done
